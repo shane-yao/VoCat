@@ -69,25 +69,25 @@ Vocat は、互換性のある AT、QMI、シリアル、USB ネットワーク�
 root ユーザー（`sudo` が通常存在しない OpenWrt/Kwrt を含む）として実行:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash
 ```
 
 sudo を備えたディストリビューションの通常ユーザーから実行:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | sudo bash
 ```
 
 VoCat をインストールせずにホストの VoWiFi/XFRM 前提条件を確認する:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash -s -- --check-env
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash -s -- --check-env
 ```
 
 特定バージョンをインストールする:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh 0.0.2
 ```
 
@@ -96,7 +96,7 @@ VoWiFi IMS には Linux XFRM/IPsec が必要です。OpenWrt/Kwrt では、イ�
 カーネルが XFRM/IPsec を提供できず、セルラー SMS やデータなどの非 VoWiFi 機能のみが必要な場合は、`--skip-vowifi-check` を指定してインストールしてください:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh --skip-vowifi-check
 ```
 
@@ -149,14 +149,14 @@ sudo env \
 接続されているすべての対応 Quectel モデムを検出し、USB ホットプラグイベントを認識し続ける必要がある Linux ホストの場合は、ハードウェアアクセスモードで Vocat を実行します:
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 
 read -rsp "Admin password: " VOCAT_BOOTSTRAP_PASSWORD; echo
 printf '%s\n' "$VOCAT_BOOTSTRAP_PASSWORD" | docker run --rm -i \
   --user 0:0 \
   -v vocat-data:/opt/vocat/data \
   --entrypoint /opt/vocat/bin/vocat \
-  ghcr.io/mengmengcode/vocat:latest bootstrap-admin
+  ghcr.io/shane-yao/vocat:latest bootstrap-admin
 unset VOCAT_BOOTSTRAP_PASSWORD
 
 docker run -d \
@@ -168,7 +168,7 @@ docker run -d \
   -v vocat-data:/opt/vocat/data \
   -v /dev:/dev \
   -v /sys:/sys:ro \
-  ghcr.io/mengmengcode/vocat:latest
+  ghcr.io/shane-yao/vocat:latest
 ```
 
 コンテナの起動後に `http://<server-address>:7575` を開きます。QMI ネットワークインターフェースを Vocat から引き続き認識できるようにするにはホストネットワークが必要です。また、シリアルポート、QMI 制御ノード、TUN インターフェース、ネットワーク設定、コンテナ起動後に追加されたデバイスへのアクセスには特権が必要です。`/dev` のバインドマウントにより、コンテナを再作成せずに新しい `ttyUSB*`、`ttyACM*`、`cdc-wdm*` および MHI の `wwan*` ノードを認識できます。
@@ -225,7 +225,7 @@ Vocat は `VOCAT_CONFIG` からオプションの JSON 設定ファイルを読�
 | `VOCAT_MAX_REQUEST_BODY_BYTES` | `1048576` | API リクエストボディの最大サイズ。 |
 | `VOCAT_MCP_ENABLED` | `true` | AI エージェント向けに `/mcp` で MCP エンドポイントを提供します。無効にするには `false` を設定します。 |
 | `VOCAT_PROBE_UNKNOWN_USB` | `false` | 未認識の USB シリアルデバイスを AT コマンドでプローブすることをオプトインします。プローブはシリアル設定を変更し入力をクリアするため、これらのポートがモデム専用である場合のみ有効にしてください。検証されたモデム ID は自動的に検出されます。JSON キー: `probe_unknown_usb`。 |
-| `VOCAT_REPO` | `MengMengCode/VoCat` | 自己更新機能が使用する信頼された GitHub リポジトリ(`owner/name` 形式)。 |
+| `VOCAT_REPO` | `shane-yao/VoCat` | 自己更新機能が使用する信頼された GitHub リポジトリ(`owner/name` 形式)。 |
 | `GITHUB_TOKEN` | 空 | プライベートリポジトリやより高い API レート制限のためのオプションの GitHub トークン。 |
 
 ユーザーが提供する Apple キャリアバンドルは、`vocat carrier import-ipcc` で、内容を確認可能で許可リストに準拠したキャリアプロファイルに変換できます。[docs/CARRIER_IPCC_IMPORT.md](CARRIER_IPCC_IMPORT.md) を参照してください。
@@ -333,13 +333,13 @@ USSI ダイアログの処理は [3GPP TS 24.390](https://www.etsi.org/deliver/e
 より新しい GitHub Release を確認する:
 
 ```bash
-vocat update --check --repo MengMengCode/VoCat
+vocat update --check --repo shane-yao/VoCat
 ```
 
 最新リリースをインストールする:
 
 ```bash
-sudo vocat update --repo MengMengCode/VoCat
+sudo vocat update --repo shane-yao/VoCat
 ```
 
 更新機能は現在の Linux アーキテクチャに一致するバイナリをダウンロードし、公開されている `SHA256SUMS` で検証し、実行ファイルをアトミックに置き換え、利用可能な場合は `vocat` systemd サービスを再起動します。
@@ -347,7 +347,7 @@ sudo vocat update --repo MengMengCode/VoCat
 Docker インストールの場合の更新方法:
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 ```
 
 新しいイメージをプルした後にコンテナを再作成します。
@@ -452,10 +452,10 @@ cd web && npm run build
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=mengmengcode%2Fvocat&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=shane-yao%2Fvocat&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
  </picture>
 </a>\n

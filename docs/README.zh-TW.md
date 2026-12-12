@@ -69,25 +69,25 @@ Vocat 面向基於高通晶片的 Quectel 模組與中移物聯 ML307 系列模�
 已是 root（包括預設沒有 `sudo` 的 OpenWrt/Kwrt）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash
 ```
 
 一般 Linux 使用者且系統裝有 sudo：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | sudo bash
 ```
 
 只檢查 VoWiFi/XFRM 環境，不安裝 VoCat：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash -s -- --check-env
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash -s -- --check-env
 ```
 
 安裝指定版本：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh 0.0.2
 ```
 
@@ -96,7 +96,7 @@ VoWiFi IMS 必須使用 Linux XFRM/IPsec。OpenWrt/Kwrt 上安裝腳本會從目
 如果核心無法提供 XFRM/IPsec，而你只需要行動通訊簡訊或數據等非 VoWiFi 功能，可使用 `--skip-vowifi-check` 安裝：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh --skip-vowifi-check
 ```
 
@@ -149,14 +149,14 @@ sudo env \
 如果 Linux 主機需要探索每一個接入的受支援 Quectel 模組，並持續感知 USB 熱插拔事件，請以硬體存取模式執行 Vocat：
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 
 read -rsp "Admin password: " VOCAT_BOOTSTRAP_PASSWORD; echo
 printf '%s\n' "$VOCAT_BOOTSTRAP_PASSWORD" | docker run --rm -i \
   --user 0:0 \
   -v vocat-data:/opt/vocat/data \
   --entrypoint /opt/vocat/bin/vocat \
-  ghcr.io/mengmengcode/vocat:latest bootstrap-admin
+  ghcr.io/shane-yao/vocat:latest bootstrap-admin
 unset VOCAT_BOOTSTRAP_PASSWORD
 
 docker run -d \
@@ -168,7 +168,7 @@ docker run -d \
   -v vocat-data:/opt/vocat/data \
   -v /dev:/dev \
   -v /sys:/sys:ro \
-  ghcr.io/mengmengcode/vocat:latest
+  ghcr.io/shane-yao/vocat:latest
 ```
 
 容器啟動後開啟 `http://<server-address>:7575`。必須使用主機網路，才能讓 QMI 網路介面持續對 Vocat 可見；序列埠、QMI 控制節點、TUN 介面、網路設定以及容器啟動後新增的裝置則需要特權裝置存取。`/dev` 繫結掛載使新的 `ttyUSB*`、`ttyACM*`、`cdc-wdm*` 和 MHI `wwan*` 節點無需重建容器即可見。
@@ -225,7 +225,7 @@ Vocat 先從 `VOCAT_CONFIG` 讀取可選的 JSON 配置檔，再套用 `VOCAT_*`
 | `VOCAT_MAX_REQUEST_BODY_BYTES` | `1048576` | API 請求主體最大位元組數。 |
 | `VOCAT_MCP_ENABLED` | `true` | 在 `/mcp` 提供面向 AI Agent 的 MCP 端點。設為 `false` 可停用。 |
 | `VOCAT_PROBE_UNKNOWN_USB` | `false` | 允許使用 AT 指令探測未識別的 USB 序列埠裝置。探測會變更序列埠設定並清空輸入快取；僅當這些連接埠專用於模組時才啟用。已驗證的模組身分會自動被探索。JSON 鍵名：`probe_unknown_usb`。 |
-| `VOCAT_REPO` | `MengMengCode/VoCat` | 自我更新器使用的受信任 GitHub 倉庫，格式為 `owner/name`。 |
+| `VOCAT_REPO` | `shane-yao/VoCat` | 自我更新器使用的受信任 GitHub 倉庫，格式為 `owner/name`。 |
 | `GITHUB_TOKEN` | 空 | 可選的 GitHub token，用於私有倉庫或更高的 API 限額。 |
 
 使用者提供的 Apple 電信業者設定套件可透過 `vocat carrier import-ipcc` 轉換為可供審查、符合允許清單的電信業者設定檔；請參閱 [docs/CARRIER_IPCC_IMPORT.md](CARRIER_IPCC_IMPORT.md)。
@@ -333,13 +333,13 @@ USSI 對話處理遵循 [3GPP TS 24.390](https://www.etsi.org/deliver/etsi_ts/12
 檢查是否有更新的 GitHub Release：
 
 ```bash
-vocat update --check --repo MengMengCode/VoCat
+vocat update --check --repo shane-yao/VoCat
 ```
 
 安裝最新發佈版：
 
 ```bash
-sudo vocat update --repo MengMengCode/VoCat
+sudo vocat update --repo shane-yao/VoCat
 ```
 
 更新器會下載與目前 Linux 架構匹配的二進位檔，使用已發佈的 `SHA256SUMS` 進行校驗，原子性地替換可執行檔，並在可用時重新啟動 `vocat` systemd 服務。
@@ -347,7 +347,7 @@ sudo vocat update --repo MengMengCode/VoCat
 Docker 安裝的更新方式：
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 ```
 
 拉取新映像後重建容器。
@@ -452,10 +452,10 @@ cd web && npm run build
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=mengmengcode%2Fvocat&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=shane-yao%2Fvocat&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
  </picture>
 </a>

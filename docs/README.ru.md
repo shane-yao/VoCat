@@ -69,25 +69,25 @@ Vocat ориентирован на модули Quectel на базе Qualcomm 
 От имени root (включая OpenWrt/Kwrt, где `sudo` обычно отсутствует):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash
 ```
 
 Обычным пользователем в дистрибутиве с sudo:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | sudo bash
 ```
 
 Проверить предварительные требования к VoWiFi/XFRM на хосте без установки VoCat:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash -s -- --check-env
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash -s -- --check-env
 ```
 
 Установить конкретную версию:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh 0.0.2
 ```
 
@@ -96,7 +96,7 @@ sudo bash install.sh 0.0.2
 Если ваше ядро не поддерживает XFRM/IPsec и вам нужны только функции без VoWiFi (например, сотовые SMS или передача данных), установите с параметром `--skip-vowifi-check`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh --skip-vowifi-check
 ```
 
@@ -149,14 +149,14 @@ sudo env \
 Для хоста Linux, который должен обнаруживать каждый подключённый поддерживаемый модем Quectel и продолжать видеть события горячего подключения USB, запустите Vocat в режиме доступа к оборудованию:
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 
 read -rsp "Admin password: " VOCAT_BOOTSTRAP_PASSWORD; echo
 printf '%s\n' "$VOCAT_BOOTSTRAP_PASSWORD" | docker run --rm -i \
   --user 0:0 \
   -v vocat-data:/opt/vocat/data \
   --entrypoint /opt/vocat/bin/vocat \
-  ghcr.io/mengmengcode/vocat:latest bootstrap-admin
+  ghcr.io/shane-yao/vocat:latest bootstrap-admin
 unset VOCAT_BOOTSTRAP_PASSWORD
 
 docker run -d \
@@ -168,7 +168,7 @@ docker run -d \
   -v vocat-data:/opt/vocat/data \
   -v /dev:/dev \
   -v /sys:/sys:ro \
-  ghcr.io/mengmengcode/vocat:latest
+  ghcr.io/shane-yao/vocat:latest
 ```
 
 После запуска контейнера откройте `http://<server-address>:7575`. Сеть хоста необходима, чтобы сетевые интерфейсы QMI оставались видимыми для Vocat, а привилегированный доступ к устройствам — для последовательных портов, узлов управления QMI, интерфейсов TUN, настройки сети и устройств, добавленных после запуска контейнера. Привязка `/dev` делает новые узлы `ttyUSB*`, `ttyACM*`, `cdc-wdm*` и MHI `wwan*` видимыми без пересоздания контейнера.
@@ -225,7 +225,7 @@ Vocat читает необязательный JSON-файл конфигура
 | `VOCAT_MAX_REQUEST_BODY_BYTES` | `1048576` | Максимальный размер тела запроса API. |
 | `VOCAT_MCP_ENABLED` | `true` | Предоставлять конечную точку MCP по адресу `/mcp` для ИИ-агентов. Установите `false` для отключения. |
 | `VOCAT_PROBE_UNKNOWN_USB` | `false` | Включить опрос неопознанных последовательных USB-устройств AT-командами. Опрос изменяет настройки порта и очищает входной буфер; включайте только тогда, когда эти порты выделены для модемов. Проверенные идентификаторы модемов определяются автоматически. Ключ JSON: `probe_unknown_usb`. |
-| `VOCAT_REPO` | `MengMengCode/VoCat` | Доверенный репозиторий GitHub, используемый самообновлятором, в формате `owner/name`. |
+| `VOCAT_REPO` | `shane-yao/VoCat` | Доверенный репозиторий GitHub, используемый самообновлятором, в формате `owner/name`. |
 | `GITHUB_TOKEN` | пусто | Необязательный токен GitHub для приватных репозиториев или более высоких лимитов API. |
 
 Предоставленные пользователем пакеты настроек операторов Apple можно преобразовать командой `vocat carrier import-ipcc` в профили операторов, доступные для проверки и ограниченные списком разрешённых элементов; см. [docs/CARRIER_IPCC_IMPORT.md](CARRIER_IPCC_IMPORT.md).
@@ -333,13 +333,13 @@ curl -H "Authorization: Bearer vcat_..." http://127.0.0.1:7575/api/devices
 Проверить наличие более нового GitHub Release:
 
 ```bash
-vocat update --check --repo MengMengCode/VoCat
+vocat update --check --repo shane-yao/VoCat
 ```
 
 Установить последний релиз:
 
 ```bash
-sudo vocat update --repo MengMengCode/VoCat
+sudo vocat update --repo shane-yao/VoCat
 ```
 
 Обновлятор загружает бинарный файл, соответствующий текущей архитектуре Linux, проверяет его с помощью опубликованного файла `SHA256SUMS`, атомарно заменяет исполняемый файл и перезапускает службу systemd `vocat`, если она доступна.
@@ -347,7 +347,7 @@ sudo vocat update --repo MengMengCode/VoCat
 Для установок Docker:
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 ```
 
 Пересоздайте контейнер после получения нового образа.
@@ -452,10 +452,10 @@ cd web && npm run build
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=mengmengcode%2Fvocat&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=shane-yao%2Fvocat&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
  </picture>
 </a>\n

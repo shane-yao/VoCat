@@ -69,25 +69,25 @@ Vocat هي لوحة تحكم ويب مفتوحة المصدر ومجموعة أ�
 بصفتك root (بما في ذلك OpenWrt/Kwrt، حيث يكون `sudo` غير موجود عادةً):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash
 ```
 
 من مستخدم عادي على توزيعة تحتوي على sudo:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | sudo bash
 ```
 
 تحقق من متطلبات VoWiFi/XFRM على المضيف دون تثبيت VoCat:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash -s -- --check-env
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash -s -- --check-env
 ```
 
 تثبيت إصدار محدد:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh 0.0.2
 ```
 
@@ -100,7 +100,7 @@ sudo bash install.sh 0.0.2
 إذا كانت النواة لا تستطيع توفير XFRM/IPsec وكنت تحتاج فقط إلى ميزات لا تعتمد على VoWiFi، مثل الرسائل القصيرة الخلوية أو البيانات، فثبّت باستخدام `--skip-vowifi-check`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh --skip-vowifi-check
 ```
 
@@ -157,14 +157,14 @@ sudo env \
 رؤية أحداث التوصيل الساخن لـ USB، شغّل Vocat في وضع الوصول إلى الأجهزة:
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 
 read -rsp "Admin password: " VOCAT_BOOTSTRAP_PASSWORD; echo
 printf '%s\n' "$VOCAT_BOOTSTRAP_PASSWORD" | docker run --rm -i \
   --user 0:0 \
   -v vocat-data:/opt/vocat/data \
   --entrypoint /opt/vocat/bin/vocat \
-  ghcr.io/mengmengcode/vocat:latest bootstrap-admin
+  ghcr.io/shane-yao/vocat:latest bootstrap-admin
 unset VOCAT_BOOTSTRAP_PASSWORD
 
 docker run -d \
@@ -176,7 +176,7 @@ docker run -d \
   -v vocat-data:/opt/vocat/data \
   -v /dev:/dev \
   -v /sys:/sys:ro \
-  ghcr.io/mengmengcode/vocat:latest
+  ghcr.io/shane-yao/vocat:latest
 ```
 
 افتح `http://<server-address>:7575` بعد بدء الحاوية. يلزم استخدام شبكة المضيف حتى تبقى واجهات شبكة QMI مرئية لـ Vocat، كما يلزم الوصول بصلاحيات مرتفعة إلى الأجهزة لاستخدام المنافذ التسلسلية وعقد تحكم QMI وواجهات TUN وإعدادات الشبكة والأجهزة المضافة بعد بدء الحاوية. يتيح الربط المباشر لـ `/dev` ظهور عقد `ttyUSB*` و`ttyACM*` و`cdc-wdm*` الجديدة وعقد MHI من نمط `wwan*` دون إعادة إنشاء الحاوية.
@@ -233,7 +233,7 @@ chmod 755 /opt/vocat-host-nft
 | `VOCAT_MAX_REQUEST_BODY_BYTES` | `1048576` | الحد الأقصى لحجم جسم طلب API. |
 | `VOCAT_MCP_ENABLED` | `true` | إتاحة نقطة نهاية MCP عند `/mcp` لوكلاء الذكاء الاصطناعي. عيّن `false` للتعطيل. |
 | `VOCAT_PROBE_UNKNOWN_USB` | `false` | تمكين الفحص الاستدلالي باستخدام أوامر AT على أجهزة USB التسلسلية غير المعروفة. يغير الفحص إعدادات المنفذ التسلسلي ويمسح الإدخال؛ لا تفعّله إلا عندما تكون تلك المنافذ مخصصة للمودمات. تُكتشف هويات المودم المؤكدة تلقائيًا. مفتاح JSON: `probe_unknown_usb`. |
-| `VOCAT_REPO` | `MengMengCode/VoCat` | مستودع GitHub الموثوق الذي يستخدمه المحدّث الذاتي، بصيغة `owner/name`. |
+| `VOCAT_REPO` | `shane-yao/VoCat` | مستودع GitHub الموثوق الذي يستخدمه المحدّث الذاتي، بصيغة `owner/name`. |
 | `GITHUB_TOKEN` | فارغ | رمز GitHub اختياري للمستودعات الخاصة أو حدود API أعلى. |
 
 يمكن تحويل حزم إعدادات مشغّلي Apple التي يوفّرها المستخدم باستخدام `vocat carrier import-ipcc` إلى ملفات إعداد مشغّلين قابلة للمراجعة ومقيّدة بقائمة عناصر مسموح بها؛ انظر [docs/CARRIER_IPCC_IMPORT.md](CARRIER_IPCC_IMPORT.md).
@@ -341,13 +341,13 @@ curl -H "Authorization: Bearer vcat_..." http://127.0.0.1:7575/api/devices
 تحقق من وجود GitHub Release أحدث:
 
 ```bash
-vocat update --check --repo MengMengCode/VoCat
+vocat update --check --repo shane-yao/VoCat
 ```
 
 ثبّت أحدث إصدار:
 
 ```bash
-sudo vocat update --repo MengMengCode/VoCat
+sudo vocat update --repo shane-yao/VoCat
 ```
 
 ينزّل المحدّث الملف الثنائي المطابق لبنية Linux الحالية، ويتحقق منه باستخدام `SHA256SUMS` المنشور، ويستبدل الملف التنفيذي بشكل ذري، ويعيد تشغيل خدمة systemd `vocat` عند توفرها.
@@ -355,7 +355,7 @@ sudo vocat update --repo MengMengCode/VoCat
 لتثبيتات Docker:
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 ```
 
 أعد إنشاء الحاوية بعد سحب الصورة الجديدة.
@@ -460,10 +460,10 @@ cd web && npm run build
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=mengmengcode%2Fvocat&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=shane-yao%2Fvocat&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
  </picture>
 </a>

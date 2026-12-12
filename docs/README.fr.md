@@ -69,25 +69,25 @@ Les fonctionnalités disponibles dépendent du firmware du module, de la composi
 En tant que root (y compris OpenWrt/Kwrt, où `sudo` est généralement absent) :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash
 ```
 
 Depuis un utilisateur ordinaire sur une distribution disposant de sudo :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | sudo bash
 ```
 
 Vérifier les prérequis VoWiFi/XFRM de l'hôte sans installer VoCat :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh | bash -s -- --check-env
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh | bash -s -- --check-env
 ```
 
 Installer une version spécifique :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh 0.0.2
 ```
 
@@ -96,7 +96,7 @@ VoWiFi IMS nécessite Linux XFRM/IPsec. Sur OpenWrt/Kwrt, le script d'installati
 Si votre noyau ne peut pas fournir XFRM/IPsec et que vous n'avez besoin que de fonctionnalités hors VoWiFi comme les SMS ou données cellulaires, installez avec `--skip-vowifi-check` :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MengMengCode/VoCat/master/scripts/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/shane-yao/VoCat/master/scripts/install.sh -o install.sh
 sudo bash install.sh --skip-vowifi-check
 ```
 
@@ -149,14 +149,14 @@ Cette commande manuelle exécute Vocat au premier plan. Utilisez `vocat serve` p
 Pour un hôte Linux qui doit découvrir chaque modem Quectel pris en charge connecté et continuer à voir les événements de branchement à chaud USB, exécutez Vocat en mode accès matériel :
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 
 read -rsp "Admin password: " VOCAT_BOOTSTRAP_PASSWORD; echo
 printf '%s\n' "$VOCAT_BOOTSTRAP_PASSWORD" | docker run --rm -i \
   --user 0:0 \
   -v vocat-data:/opt/vocat/data \
   --entrypoint /opt/vocat/bin/vocat \
-  ghcr.io/mengmengcode/vocat:latest bootstrap-admin
+  ghcr.io/shane-yao/vocat:latest bootstrap-admin
 unset VOCAT_BOOTSTRAP_PASSWORD
 
 docker run -d \
@@ -168,7 +168,7 @@ docker run -d \
   -v vocat-data:/opt/vocat/data \
   -v /dev:/dev \
   -v /sys:/sys:ro \
-  ghcr.io/mengmengcode/vocat:latest
+  ghcr.io/shane-yao/vocat:latest
 ```
 
 Ouvrez `http://<server-address>:7575` après le démarrage du conteneur. Le réseau hôte est requis pour que les interfaces réseau QMI restent visibles par Vocat, tandis que l'accès privilégié aux périphériques est nécessaire pour les ports série, les nœuds de contrôle QMI, les interfaces TUN, la configuration réseau et les périphériques ajoutés après le démarrage du conteneur. Le montage de liaison `/dev` rend les nouveaux nœuds `ttyUSB*`, `ttyACM*`, `cdc-wdm*` et `wwan*` MHI visibles sans recréer le conteneur.
@@ -225,7 +225,7 @@ Vocat lit un fichier de configuration JSON optionnel depuis `VOCAT_CONFIG`, puis
 | `VOCAT_MAX_REQUEST_BODY_BYTES` | `1048576` | Taille maximale du corps de requête API. |
 | `VOCAT_MCP_ENABLED` | `true` | Exposer le point de terminaison MCP sur `/mcp` pour les agents IA. Définissez `false` pour le désactiver. |
 | `VOCAT_PROBE_UNKNOWN_USB` | `false` | Autoriser le sondage par commandes AT des périphériques série USB non reconnus. Le sondage modifie les paramètres série et vide le tampon d'entrée ; activez uniquement si ces ports sont réservés aux modems. Les identités des modems vérifiés sont découvertes automatiquement. Clé JSON : `probe_unknown_usb`. |
-| `VOCAT_REPO` | `MengMengCode/VoCat` | Dépôt GitHub de confiance utilisé par l'auto-mise à jour, sous la forme `propriétaire/nom`. |
+| `VOCAT_REPO` | `shane-yao/VoCat` | Dépôt GitHub de confiance utilisé par l'auto-mise à jour, sous la forme `propriétaire/nom`. |
 | `GITHUB_TOKEN` | vide | Jeton GitHub optionnel pour les dépôts privés ou des limites d'API plus élevées. |
 
 Les paquets de configuration opérateur Apple fournis par l'utilisateur peuvent être convertis en profils opérateur examinables et conformes à une liste d'autorisation avec `vocat carrier import-ipcc` ; voir [docs/CARRIER_IPCC_IMPORT.md](CARRIER_IPCC_IMPORT.md).
@@ -333,13 +333,13 @@ La gestion des dialogues USSI est conforme à la norme [3GPP TS 24.390](https://
 Vérifier la présence d'une version GitHub Release plus récente :
 
 ```bash
-vocat update --check --repo MengMengCode/VoCat
+vocat update --check --repo shane-yao/VoCat
 ```
 
 Installer la dernière version :
 
 ```bash
-sudo vocat update --repo MengMengCode/VoCat
+sudo vocat update --repo shane-yao/VoCat
 ```
 
 Le programme de mise à jour télécharge le binaire correspondant à l'architecture Linux actuelle, le vérifie avec le fichier `SHA256SUMS` publié, remplace l'exécutable de manière atomique et redémarre le service systemd `vocat` lorsqu'il est disponible.
@@ -347,7 +347,7 @@ Le programme de mise à jour télécharge le binaire correspondant à l'architec
 Pour les installations Docker :
 
 ```bash
-docker pull ghcr.io/mengmengcode/vocat:latest
+docker pull ghcr.io/shane-yao/vocat:latest
 ```
 
 Recréez le conteneur après avoir téléchargé la nouvelle image.
@@ -452,10 +452,10 @@ Voir [LICENSE](../LICENSE).
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=mengmengcode%2Fvocat&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=shane-yao%2Fvocat&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=mengmengcode/vocat&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shane-yao/vocat&type=date&legend=top-left" />
  </picture>
 </a>\n
