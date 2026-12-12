@@ -49,8 +49,17 @@ func TestPlaceholderIMSIIsNotTreatedAsARealCarrier(t *testing.T) {
 	}
 }
 
+func TestRegionBlockDisabledByDefault(t *testing.T) {
+	t.Setenv("VOCAT_REGION_BLOCK", "")
+	for _, imsi := range []string{"460001234567890", "461001234567890"} {
+		if reason := RegionBlockReason(imsi); reason != "" {
+			t.Fatalf("unexpected block for %q: %s", imsi, reason)
+		}
+	}
+}
+
 func TestRegionBlockReason(t *testing.T) {
-	t.Parallel()
+	t.Setenv("VOCAT_REGION_BLOCK", "1")
 	for _, imsi := range []string{"460001234567890", "461001234567890"} {
 		reason := RegionBlockReason(imsi)
 		if reason == "" {
@@ -68,6 +77,7 @@ func TestRegionBlockReason(t *testing.T) {
 }
 
 func TestSetNetworkBlockedForRestrictedRegionSIM(t *testing.T) {
+	t.Setenv("VOCAT_REGION_BLOCK", "1")
 	client := &transcriptClient{}
 	manager, id := newStartedTestManager(t, client)
 	injectSnapshot(t, manager, id, &Snapshot{DeviceID: id, IMSI: "460001234567890"})
@@ -120,6 +130,7 @@ func TestSetNetworkAllowedWhenSIMRegionUnknown(t *testing.T) {
 }
 
 func TestSendSMSBlockedForRestrictedRegionSIM(t *testing.T) {
+	t.Setenv("VOCAT_REGION_BLOCK", "1")
 	client := &transcriptClient{}
 	manager, id := newStartedTestManager(t, client)
 	injectSnapshot(t, manager, id, &Snapshot{DeviceID: id, IMSI: "460001234567890"})

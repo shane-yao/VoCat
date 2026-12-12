@@ -2,17 +2,14 @@ package device
 
 import (
 	"fmt"
+	"os"
 	"strings"
 	"unicode"
 
 	"vocat/internal/i18n"
 )
 
-// BlockedMCCs lists the mobile country codes whose SIM cards must not be
-// served by this product. The product does not provide service to mainland
-// China cards; the set mirrors the CN entry of the MCC table used for upstream
-// proxy routing (460/461). It is keyed by MCC with a display name for logs and
-// user-facing messaging.
+// BlockedMCCs applies only when VOCAT_REGION_BLOCK=1 (off by default).
 var BlockedMCCs = map[string]string{
 	"460": "中国",
 	"461": "中国",
@@ -66,6 +63,9 @@ func IsPlaceholderIMSI(imsi string) bool {
 // MCC triggers a block (fail-open), so a transient IMSI read failure never
 // denies service to a legitimate card.
 func RegionBlockReason(imsi string) string {
+	if os.Getenv("VOCAT_REGION_BLOCK") != "1" {
+		return ""
+	}
 	mcc, _ := CardMCCMNC(imsi)
 	country, blocked := BlockedMCCs[mcc]
 	if !blocked {

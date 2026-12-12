@@ -156,7 +156,7 @@ func blockedRegionServer(t *testing.T, imsi string) *Server {
 }
 
 func TestModemSummaryRegionFields(t *testing.T) {
-	t.Parallel()
+	t.Setenv("VOCAT_REGION_BLOCK", "1")
 	blocked := modemSummary(&device.Snapshot{IMSI: "460001234567890"}, "", "")
 	if blocked["service_blocked"] != true {
 		t.Fatalf("service_blocked = %v, want true", blocked["service_blocked"])
@@ -218,6 +218,7 @@ func TestCountryNameForMCC(t *testing.T) {
 }
 
 func TestHandleVoWiFiEnabledBlockedRegion(t *testing.T) {
+	t.Setenv("VOCAT_REGION_BLOCK", "1")
 	server := blockedRegionServer(t, "460001234567890")
 	request := httptest.NewRequest(http.MethodPatch, "/devices/dev1/vowifi", strings.NewReader(`{"enabled":true}`))
 	request.Header.Set("Content-Type", "application/json")
